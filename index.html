@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#102F65" />
+  <title>Invitación de Graduación — Lisbeth Rossy Onofre Puris | Promoción 2026 AURIX</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --royal-blue-main: #164B91;
+      --royal-blue-dark: #102F65;
+      --royal-blue-mid: #1D559D;
+      --royal-blue-light: #427BC0;
+      --royal-blue-deep: #0B1E42;
+      --copper-base: #C97839;
+      --copper-bright: #F3B36C;
+      --copper-dark: #874719;
+      --gold-luminous: #FFD49B;
+      --gold-intense: #FFE7B7;
+      --blush-bg: #FCF6F3;
+      --blush-card: #FFFDFB;
+      --blush-accent: #F4E4DC;
+      --blush-rose: #E8CFC4;
+      --ink-navy: #123368;
+      --ink-slate: #3B4E6B;
+      --text-muted: #5F6F88;
+      --font-serif-display: "Playfair Display", Georgia, serif;
+      --font-serif-editorial: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background-color: #091733;
+      background-image:
+        radial-gradient(circle at 20% 10%, rgba(22, 75, 145, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 80% 90%, rgba(201, 120, 57, 0.16) 0%, transparent 40%),
+        linear-gradient(180deg, #091733 0%, #0B1E42 50%, #091733 100%);
+      color: var(--ink-navy);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body.locked {
+      overflow: hidden;
+      height: 100dvh;
+    }
+
+    /* Scrollbar estilizada */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(201, 120, 57, 0.45);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #091733;
+    }
+
+    /* Utilidades tipográficas */
+    .font-display {
+      font-family: var(--font-serif-display);
+    }
+    .font-editorial {
+      font-family: var(--font-serif-editorial);
+    }
+    .text-copper {
+      color: var(--copper-base);
+    }
+
+    /* Tarjeta editorial crema */
+    .invitation-card {
+      position: relative;
+      background: linear-gradient(180deg, var(--blush-card) 0%, #FFF8F3 100%);
+      border: 1px solid rgba(201, 120, 57, 0.42);
+      border-radius: 26px;
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.38),
+        0 0 0 1px rgba(243, 179, 108, 0.18) inset;
+      overflow: hidden;
+    }
+
+    .invitation-card::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(201, 120, 57, 0.22);
+      border-radius: 18px;
+      pointer-events: none;
+    }
+
+    /* Ornamentos de esquina con tamaño fijo */
+    .corner-ornament {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+    .corner-tl { top: 14px; left: 14px; }
+    .corner-tr { top: 14px; right: 14px; transform: scaleX(-1); }
+    .corner-bl { bottom: 14px; left: 14px; transform: scaleY(-1); }
+    .corner-br { bottom: 14px; right: 14px; transform: scale(-1, -1); }
+
+    /* Botón azul real */
+    .btn-royal {
+      background: linear-gradient(135deg, var(--royal-blue-main) 0%, var(--royal-blue-dark) 100%);
+      color: #FFFDFB;
+      border: 1px solid rgba(243, 179, 108, 0.55);
+      box-shadow: 0 10px 24px rgba(11, 30, 66, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .btn-royal:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(11, 30, 66, 0.45);
+      filter: brightness(1.06);
+    }
+    .btn-royal:active {
+      transform: translateY(0);
+    }
+
+    /* Caja de evento */
+    .event-box {
+      background: var(--blush-bg);
+      border: 1px solid rgba(201, 120, 57, 0.32);
+      border-radius: 18px;
+    }
+
+    /* Caja del contador */
+    .countdown-box {
+      background: linear-gradient(180deg, var(--royal-blue-dark) 0%, var(--royal-blue-deep) 100%);
+      border: 1px solid rgba(243, 179, 108, 0.45);
+      border-radius: 14px;
+      box-shadow: 0 8px 18px rgba(11, 30, 66, 0.24);
+    }
+
+    /* Portada inicial (sobre cerrado) */
+    #coverOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background-color: #091733;
+      background-image:
+        radial-gradient(circle at 25% 15%, rgba(22, 75, 145, 0.48) 0%, transparent 50%),
+        radial-gradient(circle at 80% 85%, rgba(201, 120, 57, 0.2) 0%, transparent 45%),
+        linear-gradient(180deg, #091733 0%, #0B1E42 50%, #091733 100%);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #coverOverlay.cover-closing {
+      opacity: 0;
+      transform: scale(1.03);
+      pointer-events: none;
+    }
+
+    .envelope-card {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      background: linear-gradient(180deg, var(--blush-card) 0%, #FFF7F0 100%);
+      border: 1px solid rgba(243, 179, 108, 0.65);
+      border-radius: 26px;
+      box-shadow:
+        0 28px 60px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(201, 120, 57, 0.22) inset;
+      padding: 2.5rem 1.75rem 2.25rem;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .envelope-card::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(201, 120, 57, 0.28);
+      border-radius: 18px;
+      pointer-events: none;
+    }
+
+    /* Sello de cera dorado/cobre */
+    .wax-seal {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, var(--copper-bright) 0%, var(--copper-base) 58%, var(--copper-dark) 100%);
+      border: 2px solid var(--gold-intense);
+      box-shadow:
+        0 10px 24px rgba(135, 71, 25, 0.4),
+        0 0 0 5px rgba(201, 120, 57, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @keyframes softPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 10px 24px rgba(16, 47, 101, 0.34);
+      }
+      50% {
+        transform: scale(1.035);
+        box-shadow: 0 14px 30px rgba(201, 120, 57, 0.4);
+      }
+    }
+
+    .btn-open-pulse {
+      animation: softPulse 2.2s ease-in-out infinite;
+    }
+
+    /* Contenido principal con transición de entrada rápida */
+    #mainContent {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #mainContent.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Botón flotante de música */
+    .music-pill {
+      background: rgba(16, 47, 101, 0.92);
+      color: var(--gold-intense);
+      border: 1px solid rgba(243, 179, 108, 0.55);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+      backdrop-filter: blur(8px);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .music-pill:hover {
+      transform: translateY(-1px);
+      background: rgba(22, 75, 145, 0.96);
+    }
+
+    /* Galería multimedia */
+    .media-frame {
+      border: 1.5px solid rgba(201, 120, 57, 0.48);
+      border-radius: 18px;
+      background: var(--blush-bg);
+      padding: 6px;
+      box-shadow: 0 10px 22px rgba(16, 47, 101, 0.1);
+      overflow: hidden;
+    }
+    .media-frame img,
+    .media-frame video {
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* Barra de navegación inferior flotante fija */
+    .bottom-nav {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px;
+      border-radius: 9999px;
+      background: rgba(11, 30, 66, 0.94);
+      border: 1px solid rgba(243, 179, 108, 0.45);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
+      backdrop-filter: blur(10px);
+      max-width: calc(100vw - 24px);
+    }
+
+    .nav-item {
+      color: #F4E4DC;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .nav-item:hover {
+      color: var(--gold-intense);
+    }
+    .nav-item.active {
+      background: linear-gradient(135deg, var(--copper-bright) 0%, var(--copper-base) 100%);
+      color: #0B1E42;
+      font-weight: 600;
+    }
+
+    /* Partículas laterales ultraligeras en CSS puro (solo transform y opacity) */
+    .ambient-particles {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 9999px;
+      will-change: transform, opacity;
+      animation: floatParticle var(--dur, 18s) ease-in-out var(--delay, 0s) infinite;
+    }
+
+    .particle.p-gold {
+      background: #FFD49B;
+      box-shadow: 0 0 8px rgba(255, 212, 155, 0.35);
+    }
+
+    .particle.p-copper {
+      background: #F3B36C;
+      box-shadow: 0 0 7px rgba(243, 179, 108, 0.3);
+    }
+
+    .particle.p-light {
+      background: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.18);
+    }
+
+    @keyframes floatParticle {
+      0%, 100% {
+        transform: translateY(0);
+        opacity: var(--min-op, 0.2);
+      }
+      50% {
+        transform: translateY(var(--drift, -28px));
+        opacity: var(--max-op, 0.5);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .particle {
+        animation: none;
+        opacity: 0.28;
+      }
+    }
+  </style>
+</head>
+<body class="locked">
+
+  <!-- Partículas ambientales sutiles en los márgenes laterales -->
+  <div class="ambient-particles" aria-hidden="true">
+    <!-- Lateral izquierdo -->
+    <div class="particle p-gold"   style="left: 5%;  top: 14%; width: 4px; height: 4px; --min-op: 0.2;  --max-op: 0.52; --drift: -26px; --dur: 6s;   --delay: -2s;"></div>
+    <div class="particle p-light"  style="left: 11%; top: 28%; width: 3px; height: 3px; --min-op: 0.2;  --max-op: 0.42; --drift: -20px; --dur: 7.5s; --delay: -3s;"></div>
+    <div class="particle p-copper" style="left: 7%;  top: 46%; width: 5px; height: 5px; --min-op: 0.22; --max-op: 0.55; --drift: -32px; --dur: 7s;   --delay: -4s;"></div>
+    <div class="particle p-gold"   style="left: 14%; top: 61%; width: 3px; height: 3px; --min-op: 0.2;  --max-op: 0.48; --drift: -24px; --dur: 8.5s; --delay: -1s;"></div>
+    <div class="particle p-light"  style="left: 4%;  top: 76%; width: 4px; height: 4px; --min-op: 0.2;  --max-op: 0.4;  --drift: -22px; --dur: 6.5s; --delay: -5s;"></div>
+    <div class="particle p-copper" style="left: 16%; top: 87%; width: 3px; height: 3px; --min-op: 0.2;  --max-op: 0.46; --drift: -28px; --dur: 7.2s; --delay: -2.5s;"></div>
+    <div class="particle p-gold"   style="left: 22%; top: 20%; width: 3px; height: 3px; --min-op: 0.18; --max-op: 0.42; --drift: -18px; --dur: 8.8s; --delay: -4.5s;"></div>
+
+    <!-- Lateral derecho -->
+    <div class="particle p-copper" style="right: 6%;  top: 18%; width: 4px; height: 4px; --min-op: 0.2;  --max-op: 0.5;  --drift: -24px; --dur: 6.2s; --delay: -3.5s;"></div>
+    <div class="particle p-light"  style="right: 12%; top: 34%; width: 3px; height: 3px; --min-op: 0.2;  --max-op: 0.4;  --drift: -22px; --dur: 8s;   --delay: -1.5s;"></div>
+    <div class="particle p-gold"   style="right: 5%;  top: 52%; width: 5px; height: 5px; --min-op: 0.22; --max-op: 0.55; --drift: -30px; --dur: 6.8s; --delay: -2.2s;"></div>
+    <div class="particle p-copper" style="right: 15%; top: 67%; width: 3px; height: 3px; --min-op: 0.2;  --max-op: 0.46; --drift: -20px; --dur: 7.4s; --delay: -4.2s;"></div>
+    <div class="particle p-light"  style="right: 8%;  top: 81%; width: 4px; height: 4px; --min-op: 0.2;  --max-op: 0.42; --drift: -26px; --dur: 8.6s; --delay: -0.8s;"></div>
+    <div class="particle p-gold"   style="right: 19%; top: 89%; width: 3px; height: 3px; --min-op: 0.2;  --max-op: 0.48; --drift: -24px; --dur: 7.1s; --delay: -3.1s;"></div>
+    <div class="particle p-copper" style="right: 22%; top: 26%; width: 3px; height: 3px; --min-op: 0.18; --max-op: 0.42; --drift: -18px; --dur: 9s;   --delay: -1s;"></div>
+  </div>
+
+  <!-- Audio local de fondo -->
+  <audio id="bgMusic" src="audio.mp3" loop preload="auto"></audio>
+
+  <!-- ==================== PORTADA / SOBRE CERRADO INICIAL ==================== -->
+  <div id="coverOverlay" role="dialog" aria-modal="true" aria-label="Portada de la invitación">
+    <div id="openCard" class="envelope-card cursor-pointer" tabindex="0">
+      <!-- Ornamentos de esquina con tamaño explícito -->
+      <svg class="corner-ornament corner-tl" width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M4 42V14C4 8.477 8.477 4 14 4H42" stroke="#C97839" stroke-width="1.5"/>
+        <circle cx="10" cy="10" r="2.2" fill="#C97839"/>
+      </svg>
+      <svg class="corner-ornament corner-tr" width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M4 42V14C4 8.477 8.477 4 14 4H42" stroke="#C97839" stroke-width="1.5"/>
+        <circle cx="10" cy="10" r="2.2" fill="#C97839"/>
+      </svg>
+      <svg class="corner-ornament corner-bl" width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M4 42V14C4 8.477 8.477 4 14 4H42" stroke="#C97839" stroke-width="1.5"/>
+        <circle cx="10" cy="10" r="2.2" fill="#C97839"/>
+      </svg>
+      <svg class="corner-ornament corner-br" width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M4 42V14C4 8.477 8.477 4 14 4H42" stroke="#C97839" stroke-width="1.5"/>
+        <circle cx="10" cy="10" r="2.2" fill="#C97839"/>
+      </svg>
+
+      <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-copper">
+        I.E.P. San Francisco &middot; Carhuamayo
+      </p>
+
+      <!-- Sello de cera dorado/cobre -->
+      <div class="my-6 wax-seal" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFE7B7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 10L12 5L2 10L12 15L22 10Z"/>
+          <path d="M6 12.5V16.5C6 18.2 8.7 19.5 12 19.5C15.3 19.5 18 18.2 18 16.5V12.5"/>
+        </svg>
+      </div>
+
+      <p class="font-editorial italic text-[21px] text-[#3B4E6B] leading-snug">
+        Estás invitado a mi Graduación
+      </p>
+
+      <h1 class="mt-2 font-display text-[26px] font-semibold text-[#123368] leading-tight">
+        Lisbeth Rossy Onofre Puris
+      </h1>
+
+      <p class="mt-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-copper">
+        Promoción 2026 &middot; AURIX
+      </p>
+
+      <div class="mt-7">
+        <button
+          id="openBtn"
+          type="button"
+          class="btn-royal btn-open-pulse inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.15em] cursor-pointer"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFE7B7" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="M22 6l-10 7L2 6"/>
+          </svg>
+          <span>Pulse para abrir</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BOTÓN FLOTANTE DE MÚSICA ==================== -->
+  <button
+    id="musicBtn"
+    type="button"
+    aria-label="Activar o pausar música"
+    class="music-pill fixed top-4 right-4 z-50 flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-medium tracking-wide cursor-pointer"
+  >
+    <svg id="musicIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 18V5l12-2v13"/>
+      <circle cx="6" cy="18" r="3"/>
+      <circle cx="18" cy="16" r="3"/>
+    </svg>
+    <span id="musicLabel">Activar música</span>
+  </button>
+
+  <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
+  <main id="mainContent" class="relative z-10 mx-auto w-full max-w-[480px] px-4 pt-20 pb-28 flex flex-col gap-6">
+
+    <!-- 1. SECCIÓN INICIO -->
+    <section id="inicio" class="invitation-card px-6 py-10 text-center">
+      <svg class="corner-ornament corner-tl" width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M4 42V14C4 8.477 8.477 4 14 4H42" stroke="#C97839" stroke-width="1.5"/>
+        <circle cx="10" cy="10" r="2.2" fill="#C97839"/>
+      </svg>
+      <svg class="corner-ornament corner-tr" width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M4 42V14C4 8.477 8.477 4 14 4H42" stroke="#C97839" stroke-width="1.5"/>
+        <circle cx="10" cy="10" r="2.2" fill="#C97839"/>
+      </svg>
+      <svg class="corner-ornament corner-bl" width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M4 42V14C4 8.477 8.477 4 14 4H42" stroke="#C97839" stroke-width="1.5"/>
+        <circle cx="10" cy="10" r="2.2" fill="#C97839"/>
+      </svg>
+      <svg class="corner-ornament corner-br" width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M4 42V14C4 8.477 8.477 4 14 4H42" stroke="#C97839" stroke-width="1.5"/>
+        <circle cx="10" cy="10" r="2.2" fill="#C97839"/>
+      </svg>
+
+      <!-- Icono decorativo pequeño -->
+      <div class="w-14 h-14 mx-auto rounded-full bg-[#FCF6F3] border border-[#E8CFC4] flex items-center justify-center mb-4">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C97839" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 10L12 5L2 10L12 15L22 10Z"/>
+          <path d="M6 12.5V16.5C6 18.2 8.7 19.5 12 19.5C15.3 19.5 18 18.2 18 16.5V12.5"/>
+        </svg>
+      </div>
+
+      <p class="font-editorial italic text-[19px] text-[#3B4E6B] leading-relaxed px-2">
+        “Con mucha alegría y gratitud, quiero compartir contigo uno de mis grandes logros. Te espero para celebrar este momento tan especial.”
+      </p>
+
+      <div class="my-5 flex items-center justify-center gap-3" aria-hidden="true">
+        <span class="h-[1px] w-10 bg-[#E8CFC4]"></span>
+        <span class="w-1.5 h-1.5 rotate-45 bg-[#C97839]"></span>
+        <span class="h-[1px] w-10 bg-[#E8CFC4]"></span>
+      </div>
+
+      <h2 class="font-display text-[25px] sm:text-[28px] font-bold text-[#123368] leading-tight tracking-tight">
+        ¡MI GRADUACIÓN Y FIESTA DE PROMOCIÓN!
+      </h2>
+
+      <p class="mt-3 font-editorial italic text-[22px] text-[#164B91] font-semibold">
+        Lisbeth Rossy Onofre Puris
+      </p>
+
+      <div class="mt-4 inline-block rounded-xl bg-[#FCF6F3] border border-[#E8CFC4] px-4 py-2.5">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#123368]">
+          Promoción 2026 &middot; AURIX
+        </p>
+        <p class="mt-0.5 text-[10px] font-medium uppercase tracking-[0.12em] text-copper">
+          I.E.P. San Francisco de Carhuamayo
+        </p>
+      </div>
+
+      <div class="mt-7">
+        <a
+          href="#fecha"
+          class="btn-royal inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 text-xs font-semibold uppercase tracking-[0.12em]"
+        >
+          <span>Ver mi invitación</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. SECCIÓN FECHA Y TEMPORIZADOR INTELIGENTE -->
+    <section id="fecha" class="invitation-card px-6 py-9 text-center">
+      <p class="text-[10px] font-bold uppercase tracking-[0.24em] text-copper">
+        RESERVA LA FECHA
+      </p>
+      <h2 class="mt-2 font-display text-[24px] font-semibold text-[#123368] leading-snug">
+        Acompáñame en este día especial
+      </h2>
+
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <!-- Ceremonia -->
+        <article class="event-box p-4 flex flex-col items-center">
+          <div class="w-10 h-10 rounded-full bg-[#FFFDFB] border border-[#C97839]/40 flex items-center justify-center mb-2.5">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C97839" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2"/>
+              <path d="M16 2v4M8 2v4M3 10h18"/>
+            </svg>
+          </div>
+          <h3 class="text-[11px] font-bold uppercase tracking-[0.15em] text-copper">
+            Ceremonia
+          </h3>
+          <p class="mt-1.5 font-display text-[15px] font-semibold text-[#123368] leading-snug">
+            23 de diciembre de 2026
+          </p>
+          <p class="mt-1 text-xs font-semibold text-[#164B91]">
+            9:00 a. m.
+          </p>
+        </article>
+
+        <!-- Fiesta de Promoción -->
+        <article class="event-box p-4 flex flex-col items-center">
+          <div class="w-10 h-10 rounded-full bg-[#FFFDFB] border border-[#C97839]/40 flex items-center justify-center mb-2.5">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C97839" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2L14.6 8.5L21.5 9L16.2 13.6L17.8 20.5L12 16.8L6.2 20.5L7.8 13.6L2.5 9L9.4 8.5L12 2Z"/>
+            </svg>
+          </div>
+          <h3 class="text-[11px] font-bold uppercase tracking-[0.15em] text-copper">
+            Fiesta de Promoción
+          </h3>
+          <p class="mt-1.5 font-display text-[15px] font-semibold text-[#123368] leading-snug">
+            23 de diciembre de 2026
+          </p>
+          <p class="mt-1 text-xs font-semibold text-[#164B91]">
+            7:00 p. m.
+          </p>
+        </article>
+      </div>
+
+      <!-- Contador regresivo inteligente de 2 fechas -->
+      <div class="mt-7">
+        <p id="cd-label" class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5F6F88] mb-3.5">
+          Falta muy poco para la ceremonia
+        </p>
+
+        <div id="cd-grid" class="grid grid-cols-4 gap-2.5">
+          <div class="countdown-box py-3.5 px-1">
+            <span id="cd-days" class="block font-display text-2xl font-semibold text-[#FFE7B7] leading-none">00</span>
+            <span class="block mt-1.5 text-[9px] uppercase tracking-[0.14em] text-[#F4E4DC]/85">Días</span>
+          </div>
+          <div class="countdown-box py-3.5 px-1">
+            <span id="cd-hours" class="block font-display text-2xl font-semibold text-[#FFE7B7] leading-none">00</span>
+            <span class="block mt-1.5 text-[9px] uppercase tracking-[0.14em] text-[#F4E4DC]/85">Horas</span>
+          </div>
+          <div class="countdown-box py-3.5 px-1">
+            <span id="cd-minutes" class="block font-display text-2xl font-semibold text-[#FFE7B7] leading-none">00</span>
+            <span class="block mt-1.5 text-[9px] uppercase tracking-[0.14em] text-[#F4E4DC]/85">Min</span>
+          </div>
+          <div class="countdown-box py-3.5 px-1">
+            <span id="cd-seconds" class="block font-display text-2xl font-semibold text-[#FFE7B7] leading-none">00</span>
+            <span class="block mt-1.5 text-[9px] uppercase tracking-[0.14em] text-[#F4E4DC]/85">Seg</span>
+          </div>
+        </div>
+
+        <p id="cd-status" class="hidden mt-4 font-editorial italic text-2xl text-[#164B91] font-semibold">
+          ¡Hoy celebramos juntos!
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. SECCIÓN LUGAR -->
+    <section id="lugar" class="invitation-card px-6 py-9 text-center">
+      <p class="text-[10px] font-bold uppercase tracking-[0.24em] text-copper">
+        UBICACIÓN
+      </p>
+
+      <div class="mt-3 mb-3 flex justify-center">
+        <div class="w-12 h-12 rounded-full border border-[#E8CFC4] bg-[#FCF6F3] flex items-center justify-center">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C97839" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+        </div>
+      </div>
+
+      <h2 class="font-display text-[24px] font-semibold text-[#123368] leading-snug">
+        Local de recepciones Amauta
+      </h2>
+      <p class="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-copper">
+        Carhuamayo
+      </p>
+
+      <p class="mt-3 text-xs text-[#3B4E6B] leading-relaxed max-w-xs mx-auto">
+        Ambos eventos —la ceremonia (9:00 a. m.) y la fiesta de promoción (7:00 p. m.)— se celebrarán en el mismo local.
+      </p>
+
+      <div class="mt-6">
+        <a
+          href="https://maps.app.goo.gl/WkNF5fGSHXpovFnWA"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-royal inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.12em]"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+          </svg>
+          <span>Abrir en Google Maps</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. SECCIÓN GALERÍA MULTIMEDIA -->
+    <section id="galeria" class="invitation-card px-6 py-9 text-center">
+      <p class="text-[10px] font-bold uppercase tracking-[0.24em] text-copper">
+        GALERÍA
+      </p>
+      <h2 class="mt-2 font-display text-[24px] font-semibold text-[#123368] leading-snug">
+        Recuerdos especiales
+      </h2>
+
+      <div class="my-4 flex items-center justify-center gap-3" aria-hidden="true">
+        <span class="h-[1px] w-10 bg-[#E8CFC4]"></span>
+        <span class="w-1.5 h-1.5 rotate-45 bg-[#C97839]"></span>
+        <span class="h-[1px] w-10 bg-[#E8CFC4]"></span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <figure class="media-frame">
+          <img
+            src="foto1.jpg"
+            alt="Foto de graduación 1 de Lisbeth Rossy Onofre Puris"
+            class="aspect-[4/5]"
+            onerror="this.onerror=null;this.src='https://placehold.co/400x500/FCF6F3/123368?text=foto1.jpg';"
+          />
+        </figure>
+        <figure class="media-frame">
+          <img
+            src="foto2.jpg"
+            alt="Foto de graduación 2 de Lisbeth Rossy Onofre Puris"
+            class="aspect-[4/5]"
+            onerror="this.onerror=null;this.src='https://placehold.co/400x500/FCF6F3/123368?text=foto2.jpg';"
+          />
+        </figure>
+      </div>
+
+      <div class="mt-5">
+        <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#5F6F88] mb-2">
+          Video de invitación
+        </p>
+        <div class="media-frame">
+          <video
+            src="video.mp4"
+            controls
+            playsinline
+            preload="metadata"
+            class="w-full max-h-[340px] bg-[#0B1E42]"
+          >
+            Tu navegador no soporta la reproducción de video.
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SECCIÓN MENSAJE Y GRATITUD -->
+    <section id="gratitud" class="invitation-card px-6 py-9 text-center">
+      <p class="text-[10px] font-bold uppercase tracking-[0.24em] text-copper">
+        MENSAJE Y GRATITUD
+      </p>
+      <h2 class="mt-2 font-display text-[24px] font-semibold text-[#123368] leading-snug">
+        Gracias por estar siempre
+      </h2>
+
+      <p class="mt-4 font-editorial italic text-[20px] text-[#3B4E6B] leading-relaxed">
+        “A mis queridos padres, familia y amigos: cada paso dado en esta etapa estuvo lleno de su apoyo, cariño y confianza. Hoy celebro no solo el final de una etapa escolar, sino el comienzo de nuevos sueños.”
+      </p>
+
+      <div class="my-5 flex items-center justify-center gap-3" aria-hidden="true">
+        <span class="h-[1px] w-10 bg-[#E8CFC4]"></span>
+        <span class="w-1.5 h-1.5 rotate-45 bg-[#C97839]"></span>
+        <span class="h-[1px] w-10 bg-[#E8CFC4]"></span>
+      </div>
+
+      <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#123368]">
+        ¡Los esperamos con mucho cariño!
+      </p>
+      <p class="mt-1 font-editorial italic text-[19px] text-copper">
+        Familia Onofre Puris &middot; Promoción 2026 AURIX
+      </p>
+    </section>
+
+  </main>
+
+  <!-- ==================== BARRA DE NAVEGACIÓN INFERIOR FLOTANTE ==================== -->
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <a href="#inicio" data-section="inicio" class="nav-item active rounded-full px-3 py-2 text-[11px] font-medium">
+      Inicio
+    </a>
+    <a href="#fecha" data-section="fecha" class="nav-item rounded-full px-3 py-2 text-[11px] font-medium">
+      Fecha
+    </a>
+    <a href="#lugar" data-section="lugar" class="nav-item rounded-full px-3 py-2 text-[11px] font-medium">
+      Lugar
+    </a>
+    <a href="#galeria" data-section="galeria" class="nav-item rounded-full px-3 py-2 text-[11px] font-medium">
+      Galería
+    </a>
+    <a href="#gratitud" data-section="gratitud" class="nav-item rounded-full px-3 py-2 text-[11px] font-medium">
+      Gratitud
+    </a>
+  </nav>
+
+  <script>
+    (function () {
+      /* ----------------------------------------------------------
+       * 1. PORTADA INICIAL + TRANSICIÓN RÁPIDA (0.45s) + AUDIO
+       * ---------------------------------------------------------- */
+      const coverOverlay = document.getElementById("coverOverlay");
+      const openCard = document.getElementById("openCard");
+      const openBtn = document.getElementById("openBtn");
+      const mainContent = document.getElementById("mainContent");
+      const bgMusic = document.getElementById("bgMusic");
+      const musicBtn = document.getElementById("musicBtn");
+      const musicLabel = document.getElementById("musicLabel");
+
+      let isOpened = false;
+      let isPlaying = false;
+
+      function updateMusicUI(playing) {
+        isPlaying = playing;
+        musicLabel.textContent = playing ? "Pausar música" : "Activar música";
+      }
+
+      function playAudio() {
+        if (!bgMusic) return;
+        bgMusic
+          .play()
+          .then(() => updateMusicUI(true))
+          .catch(() => updateMusicUI(false));
+      }
+
+      function pauseAudio() {
+        if (!bgMusic) return;
+        bgMusic.pause();
+        updateMusicUI(false);
+      }
+
+      function openInvitation() {
+        if (isOpened) return;
+        isOpened = true;
+
+        playAudio();
+        coverOverlay.classList.add("cover-closing");
+        document.body.classList.remove("locked");
+        mainContent.classList.add("revealed");
+
+        setTimeout(() => {
+          coverOverlay.style.display = "none";
+        }, 460);
+      }
+
+      openBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openInvitation();
+      });
+
+      openCard.addEventListener("click", openInvitation);
+      openCard.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openInvitation();
+        }
+      });
+
+      musicBtn.addEventListener("click", () => {
+        if (isPlaying) {
+          pauseAudio();
+        } else {
+          playAudio();
+        }
+      });
+
+      /* ----------------------------------------------------------
+       * 2. TEMPORIZADOR INTELIGENTE DE 2 FECHAS (HORA PERÚ -05:00)
+       *    - Ceremonia: 23/12/2026 09:00 a. m.
+       *    - Fiesta de promoción: 23/12/2026 07:00 p. m.
+       * ---------------------------------------------------------- */
+      const ceremonyDate = new Date("2026-12-23T09:00:00-05:00").getTime();
+      const partyDate = new Date("2026-12-23T19:00:00-05:00").getTime();
+
+      const elLabel = document.getElementById("cd-label");
+      const elGrid = document.getElementById("cd-grid");
+      const elDays = document.getElementById("cd-days");
+      const elHours = document.getElementById("cd-hours");
+      const elMinutes = document.getElementById("cd-minutes");
+      const elSeconds = document.getElementById("cd-seconds");
+      const elStatus = document.getElementById("cd-status");
+
+      function pad(num) {
+        return String(Math.max(0, num)).padStart(2, "0");
+      }
+
+      function updateCountdown() {
+        const now = Date.now();
+        let targetDate = null;
+
+        if (now < ceremonyDate) {
+          targetDate = ceremonyDate;
+          elLabel.textContent = "Falta muy poco para la ceremonia";
+          elLabel.classList.remove("hidden");
+          elGrid.classList.remove("hidden");
+          elStatus.classList.add("hidden");
+        } else if (now < partyDate) {
+          targetDate = partyDate;
+          elLabel.textContent = "Falta muy poco para la Fiesta de promoción";
+          elLabel.classList.remove("hidden");
+          elGrid.classList.remove("hidden");
+          elStatus.classList.add("hidden");
+        } else {
+          elLabel.classList.add("hidden");
+          elGrid.classList.add("hidden");
+          elStatus.classList.remove("hidden");
+          return;
+        }
+
+        const diff = targetDate - now;
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        elDays.textContent = pad(days);
+        elHours.textContent = pad(hours);
+        elMinutes.textContent = pad(minutes);
+        elSeconds.textContent = pad(seconds);
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* ----------------------------------------------------------
+       * 3. NAVEGACIÓN ACTIVA AL HACER SCROLL
+       * ---------------------------------------------------------- */
+      const sections = document.querySelectorAll("main section[id]");
+      const navLinks = document.querySelectorAll(".bottom-nav .nav-item");
+
+      function setActiveNav(id) {
+        navLinks.forEach((link) => {
+          link.classList.toggle("active", link.dataset.section === id);
+        });
+      }
+
+      const navObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setActiveNav(entry.target.id);
+            }
+          });
+        },
+        { rootMargin: "-30% 0px -50% 0px", threshold: 0.05 }
+      );
+
+      sections.forEach((sec) => navObserver.observe(sec));
+
+      navLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          setActiveNav(link.dataset.section);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
